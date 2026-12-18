@@ -27,12 +27,31 @@
   box-shadow: none;
 }
 
-/* ---------- Launcher (right side) ---------- */
-#jalguru-root .jg-launcher {
-  position: fixed;
-  right: 16px;
-  bottom: 20px;
-  z-index: 2147483000;
+/* ---------- Anchored slot (sage pinned inside a page section) ---------- */
+#jalguru-slot,
+#jalguru-slot * { box-sizing: border-box; }
+#jalguru-slot {
+  --jg-green: #16a34a;
+  --jg-green-d: #15803d;
+  --jg-navy: #1b1f4b;
+  position: absolute;
+  right: 1.5%;
+  top: 20%;
+  z-index: 20;
+  font-family: 'Poppins', 'Roboto', -apple-system, 'Segoe UI', Arial, sans-serif;
+  line-height: 1.5;
+}
+#jalguru-slot button {
+  font: inherit;
+  margin: 0;
+  text-transform: none;
+  letter-spacing: normal;
+  box-shadow: none;
+}
+
+/* ---------- Launcher ---------- */
+#jalguru-root .jg-launcher,
+#jalguru-slot .jg-launcher {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -44,7 +63,18 @@
   -webkit-tap-highlight-color: transparent;
   transition: opacity .2s ease, transform .2s ease;
 }
-#jalguru-root .jg-sage {
+/* floating (default): fixed to the bottom-right of the screen */
+#jalguru-root .jg-launcher {
+  position: fixed;
+  right: 16px;
+  bottom: 20px;
+  z-index: 2147483000;
+}
+/* anchored: sits inside the page section */
+#jalguru-slot .jg-launcher { position: relative; }
+
+#jalguru-root .jg-sage,
+#jalguru-slot .jg-sage {
   display: block;
   width: 150px;
   height: auto;
@@ -52,7 +82,10 @@
   filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .28));
   animation: jg-float 3.5s ease-in-out infinite;
 }
-#jalguru-root .jg-pill {
+#jalguru-slot .jg-sage { width: clamp(84px, 9.5vw, 150px); }
+
+#jalguru-root .jg-pill,
+#jalguru-slot .jg-pill {
   margin-top: -14px;
   padding: 11px 18px;
   border-radius: 999px;
@@ -65,10 +98,12 @@
   box-shadow: 0 6px 16px rgba(22, 163, 74, .4);
   transition: background .2s ease, transform .2s ease;
 }
-#jalguru-root .jg-launcher:hover .jg-pill {
+#jalguru-root .jg-launcher:hover .jg-pill,
+#jalguru-slot .jg-launcher:hover .jg-pill {
   background: var(--jg-green-d);
   transform: translateY(-2px);
 }
+/* floating launcher hides while the chat is open; the anchored sage stays */
 #jalguru-root.jg-open .jg-launcher {
   opacity: 0;
   pointer-events: none;
@@ -277,7 +312,9 @@
 @media (max-width: 640px) {
   #jalguru-root .jg-launcher { right: 8px; bottom: 14px; }
   #jalguru-root .jg-sage { width: 90px; }
-  #jalguru-root .jg-pill { padding: 9px 14px; font-size: 13px; }
+  #jalguru-slot .jg-sage { width: 72px; }
+  #jalguru-root .jg-pill,
+  #jalguru-slot .jg-pill { padding: 9px 14px; font-size: 13px; }
   #jalguru-root .jg-panel {
     right: 0;
     bottom: 0;
@@ -291,6 +328,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   #jalguru-root .jg-sage,
+  #jalguru-slot .jg-sage,
   #jalguru-root .jg-typing span { animation: none; }
   #jalguru-root .jg-panel,
   #jalguru-root .jg-launcher { transition: none; }

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JalGuru test</title>
+  <style>
+    body{margin:0;font-family:Arial,sans-serif}
+    .hero{height:454px;background:linear-gradient(120deg,#7aa36b,#4a7a9b);color:#fff;padding:40px}
+    .hero a.btn{display:inline-block;background:#0b57c4;color:#fff;border-radius:999px;padding:12px 22px;text-decoration:none}
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <h1>Hero test section</h1>
+    <a class="btn" href="#">Ask JalGuru</a>
+
+    <!-- paste this block INSIDE the hero -->
+    <div id="chat-bot" data-jalguru-origin="https://test-jalguru.vercel.app"></div>
+    <link rel="stylesheet" href="/jalguru.css">
+    <script defer src="/main.js"></script>
+  </section>
+  <p style="padding:24px">Rest of page. The sage appears only inside the hero (top-right).</p>
+</body>
+</html>
